@@ -54,6 +54,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.APPLICATION_RESTRICTIONS_CHANGED" />
+                <action android:name="com.personal.watchman.TEST_SMS" />
             </intent-filter>
         </receiver>
 

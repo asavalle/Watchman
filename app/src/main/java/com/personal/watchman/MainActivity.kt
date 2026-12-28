@@ -168,6 +168,12 @@ class MainActivity : ComponentActivity() {
         val timerLabel = TextView(this).apply {
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             textSize = 14f
+            setOnLongClickListener {
+                val request = androidx.work.OneTimeWorkRequestBuilder<DailySmsWorker>().build()
+                androidx.work.WorkManager.getInstance(this@MainActivity).enqueue(request)
+                Toast.makeText(this@MainActivity, "Test SMS Enqueued", Toast.LENGTH_SHORT).show()
+                true
+            }
         }
 
         val closeBtn = Button(this).apply {
