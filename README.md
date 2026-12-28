@@ -2,6 +2,9 @@
 
 **Watchman** is a lightweight, MDM-managed personal accountability browser and link controller for Android, built around the principles of **Digital Minimalism** and intentional device usage.
 
+> [!IMPORTANT]
+> **Managed Device Required:** Watchman relies on Android Enterprise App Restrictions (`RestrictionsManager`) for security and policy enforcement. The app **requires an Android device managed by an MDM / EMM platform** (e.g., ManageEngine MDM Plus, Microsoft Intune, VMware Workspace ONE, Knox Manage) or configured with a Device Owner / Profile Owner test tool (like TestDPC). Watchman cannot be configured via an in-app settings UI on unmanaged personal devices.
+
 ---
 
 ## 📖 Philosophy & Overview
