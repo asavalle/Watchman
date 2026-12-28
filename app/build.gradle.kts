@@ -24,6 +24,7 @@ android {
             }
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -56,4 +57,30 @@ dependencies {
     // Required for scheduled accountability SMS digests & Chrome Custom Tabs for Passkey support:
     implementation(libs.androidx.work.runtime.ktx)
     implementation("androidx.browser:browser:1.8.0")
+}
+
+val appVersionName = android.defaultConfig.versionName ?: "1.8"
+
+tasks.register("copyApkWithVersion") {
+    val inputApk = layout.buildDirectory.file("outputs/apk/debug/app-debug.apk")
+    val outputApk = layout.buildDirectory.file("outputs/apk/debug/Watchman_v${appVersionName}.apk")
+    val archiveApk = rootProject.layout.projectDirectory.file("apks/Watchman_v${appVersionName}.apk")
+
+    inputs.file(inputApk)
+    outputs.file(outputApk)
+    outputs.file(archiveApk)
+
+    doLast {
+        val src = inputApk.get().asFile
+        if (src.exists()) {
+            src.copyTo(outputApk.get().asFile, overwrite = true)
+            src.copyTo(archiveApk.asFile, overwrite = true)
+        }
+    }
+}
+
+afterEvaluate {
+    tasks.named("assembleDebug") {
+        finalizedBy("copyApkWithVersion")
+    }
 }
