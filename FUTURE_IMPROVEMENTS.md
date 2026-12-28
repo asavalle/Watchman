@@ -26,3 +26,14 @@ This document tracks planned features and proposed enhancements for future versi
 ## 4. Custom App Icons & Dedicated Gemini Launcher Icon — [PLANNED]
 * **Goal:** Add custom app icons for Watchman and set a distinct Gemini AI logo icon for the `GeminiActivity` launcher shortcut in `AndroidManifest.xml`.
 * **Technical Roadmap:** Add launcher mipmap/drawable assets and update `android:icon` on `<activity android:name=".GeminiActivity">`.
+
+---
+
+## 5. SMS Access Approval Workflow & Tamper-Proof Local Approved List — [PLANNED]
+* **Goal:** Allow requesting access for new domains on-the-fly via SMS. The partner receives an SMS with a one-time 6-digit challenge code (e.g. `APPROVE 849201`). Upon replying, Watchman intercepts the SMS, verifies the code, and adds the domain to a tamper-proof local approved list.
+* **Accountability:** SMS-approved domains bypass the 60-second friction delay, but **all visits remain 100% logged** in the nightly SMS digest.
+* **Technical Roadmap:**
+  - Add `android.permission.RECEIVE_SMS` to `AndroidManifest.xml`.
+  - Implement `SmsApprovalReceiver` listening for SMS replies.
+  - Store approved domains using `EncryptedSharedPreferences` with HMAC signature validation to prevent local file tampering.
+  - Add UI "Request Access" button on blocked screens and manual domain request form.
