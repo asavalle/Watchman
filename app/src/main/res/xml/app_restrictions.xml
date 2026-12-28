@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<restrictions xmlns:android="http://schemas.android.com/apk/res/android">
+    <restriction
+        android:key="accountability_phone_number"
+        android:title="@string/restriction_phone_title"
+        android:restrictionType="string"
+        android:description="@string/restriction_phone_desc"
+        android:defaultValue="" />
+
+    <restriction
+        android:key="daily_sms_time"
+        android:title="@string/restriction_time_title"
+        android:restrictionType="string"
+        android:description="@string/restriction_time_desc"
+        android:defaultValue="21:00" />
+
+    <restriction
+        android:key="allowed_instant_packages"
+        android:title="@string/restriction_packages_title"
+        android:restrictionType="string"
+        android:description="@string/restriction_packages_desc"
+        android:defaultValue="com.fpl.android,com.parkmobile.parkmobile,com.paybyphone,com.duosecurity.duomobile" />
+
+    <restriction
+        android:key="allowed_instant_domains"
+        android:title="@string/restriction_domains_title"
+        android:restrictionType="string"
+        android:description="@string/restriction_domains_desc"
+        android:defaultValue="" />
+</restrictions>

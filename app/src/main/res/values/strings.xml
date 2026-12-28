@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Watchman</string>
+
+    <!-- Friction Screen -->
+    <string name="friction_title">Watchman Cooling-Off Check\n\nDomain: %1$s\nSource: %2$s\n\nThis domain will be included in tonight\'s accountability text.</string>
+    <string name="btn_open_form">Open Form (3-Min Limit)</string>
+    <string name="btn_cancel_close">Cancel &amp; Close</string>
+    <string name="seconds_format">%1$ds</string>
+    <string name="status_ready">Ready</string>
+
+    <!-- WebView Screen -->
+    <string name="btn_done_close">Done / Close</string>
+    <string name="session_timer_format">Watchman Session: %1$ds left</string>
+
+    <!-- Toasts -->
+    <string name="toast_blocked">Watchman Blocked: %1$s</string>
+    <string name="toast_external_nav_blocked">Watchman: External navigation blocked</string>
+    <string name="toast_session_timed_out">Session timed out</string>
+
+    <!-- App Restrictions -->
+    <string name="restriction_phone_title">Accountability Partner Phone Number</string>
+    <string name="restriction_phone_desc">E.164 format (e.g., +13215550199) for nightly domain logs.</string>
+    <string name="restriction_time_title">Daily SMS Digest Time (24-Hour HH:mm)</string>
+    <string name="restriction_time_desc">24-hour format (e.g., 21:00 for 9:00 PM, 08:30 for 8:30 AM).</string>
+    <string name="restriction_packages_title">Instant-Allow App Package Names</string>
+    <string name="restriction_packages_desc">Comma-separated package names allowed to open OAuth/login windows immediately.</string>
+    <string name="restriction_domains_title">Instant-Allow Domains</string>
+    <string name="restriction_domains_desc">Comma-separated domain names (e.g., bible.com, dailybibleverse.org) allowed to open immediately without friction.</string>
+</resources>
