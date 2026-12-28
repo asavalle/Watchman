@@ -35,6 +35,7 @@ class MainActivity : ComponentActivity() {
         val raw = rm.applicationRestrictions.getString("allowed_instant_packages")
             ?: "com.fpl.android,com.parkmobile.parkmobile,com.paybyphone,com.duosecurity.duomobile"
         return raw.split(",")
+            .asSequence()
             .map { it.trim() }
             .filter { it.isNotEmpty() }
             .toSet()
@@ -44,6 +45,7 @@ class MainActivity : ComponentActivity() {
         val rm = getSystemService(RESTRICTIONS_SERVICE) as android.content.RestrictionsManager
         val raw = rm.applicationRestrictions.getString("allowed_instant_domains") ?: ""
         return raw.split(",")
+            .asSequence()
             .map { it.trim().lowercase(Locale.ROOT) }
             .filter { it.isNotEmpty() }
             .toSet()
@@ -61,7 +63,7 @@ class MainActivity : ComponentActivity() {
         initialHost = host
         val callerPackage = getCallerPackage()
         val isDomainAllowed = getInstantAllowDomains().any { domain ->
-            host == domain || host.endsWith(".$domain")
+            (host == domain) || host.endsWith(".$domain")
         }
 
         when {
@@ -216,13 +218,12 @@ class MainActivity : ComponentActivity() {
                     view: WebView?,
                     isDialog: Boolean,
                     isUserGesture: Boolean,
-                    resultMsg: Message?
+                    resultMsg: Message?,
                 ): Boolean {
                     val popupWebView = WebView(this@MainActivity).apply {
                         webViewClient = object : WebViewClient() {
                             override fun shouldOverrideUrlLoading(v: WebView?, req: WebResourceRequest?): Boolean {
-                                val popupUrl = req?.url
-                                if (popupUrl != null) {
+                                req?.url?.let { popupUrl ->
                                     view?.loadUrl(popupUrl.toString())
                                 }
                                 return true
@@ -273,7 +274,7 @@ class MainActivity : ComponentActivity() {
                     }
 
                     // 4. Instant-Allowed Domains:
-                    if (getInstantAllowDomains().any { domain -> targetHost != null && (targetHost == domain || targetHost.endsWith(".$domain")) }) {
+                    if (getInstantAllowDomains().any { domain -> (targetHost != null) && ((targetHost == domain) || targetHost.endsWith(".$domain")) }) {
                         return false
                     }
 
